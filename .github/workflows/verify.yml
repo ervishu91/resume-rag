@@ -1,0 +1,35 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Test and compare offline evaluation with the baseline
+        run: mvn -B -ntp verify -Peval -Deval.mode=offline -DcompareBaseline=true
+      - name: Exercise the HTTPS API with a synthetic PDF
+        run: python3 scripts/check-local.py
+      - name: Save synthetic evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-evaluation
+          path: target/evaluation-reports/offline/
+          retention-days: 14
+          if-no-files-found: warn

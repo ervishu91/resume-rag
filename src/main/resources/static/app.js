@@ -60,7 +60,9 @@ $('form').onsubmit=e=>{
  run('Waiting for Codex…',async()=>{
   const result=await api('ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,mode})})
   const card=node('article','')
-  card.append(node('b',result.route),node('h3',question),node('p',result.answer))
+  const answer=node('p','')
+  result.answer.split(/\*\*([^*]+)\*\*/g).forEach((part,i)=>answer.append(i%2?node('strong',part):part))
+  card.append(node('b',result.route),node('h3',question),answer)
   const d=result.diagnostics
   const timing=node('details','')
   timing.append(node('summary',d.mode+' → '+result.route+' · '+d.selectedChunks+' excerpts · '+(d.totalMs/1000).toFixed(2)+' s'))

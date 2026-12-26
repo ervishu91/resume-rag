@@ -1,6 +1,70 @@
-# Resume desk
+# Resume RAG
 
-A local, single-user Spring Boot app for asking questions about resume PDFs or getting a general answer from Codex.
+[![Verify](https://github.com/ervishu91/resume-rag/actions/workflows/verify.yml/badge.svg)](https://github.com/ervishu91/resume-rag/actions/workflows/verify.yml)
+[![Java 21](https://img.shields.io/badge/Java-21-235347)](pom.xml)
+
+Ask questions about resume PDFs, inspect the passages behind each answer, or compare a temporary job description against a local library. Built with **Java 21, Spring Boot, LangChain4j and Apache Lucene**.
+
+[Watch the 20-second demo](docs/demo.mp4) · [Quick start](#start) · [Evaluation harness](#evaluation-harness) · [Local operations](LOCAL_OPERATIONS.md)
+
+![Resume desk showing skill coverage and semantic scores for synthetic backend resumes](docs/matching.png)
+
+The screenshots and silent demo replay recorded results from synthetic fixtures. No personal library or provider credentials are included.
+
+## Why use hybrid ranking?
+
+In one backend search, the resume listing Java, Spring Boot, Kafka and AWS ranked **sixth** by cosine similarity. Combining normalized similarity with the fraction of required skills found in the resume moved it to **first**. The [matcher](src/main/java/resume/JobMatcher.java) returns both components so a reviewer can see why the ordering changed.
+
+| Synthetic job | Cosine NDCG@5 | Hybrid NDCG@5 |
+| --- | ---: | ---: |
+| Backend | 0.389 | 1.000 |
+| Data | 0.945 | 1.000 |
+| Frontend | 0.692 | 1.000 |
+| Cloud infrastructure | 0.949 | 0.996 |
+| Product design | 0.932 | 1.000 |
+| **Mean** | **0.781** | **0.999** |
+
+These are development results on [10 synthetic resumes](src/test/resources/evals/resumes.json) and [five graded jobs](src/test/resources/evals/jobs.json). The offline comparison reuses recorded skill extractions. It measures ranking on this small dataset and cannot establish real-world accuracy or fairness. Use the score for review only. Never automate hiring decisions from it.
+
+Reproduce both rankings with JDK 21 and Maven. No Codex login is needed for this check.
+
+```sh
+mvn verify -Peval -Deval.mode=offline -DcompareBaseline=true
+```
+
+Open `target/evaluation-reports/offline/results.html` to inspect each ranking and retrieval case. [GitHub Actions](.github/workflows/verify.yml) runs the offline comparison and an HTTPS smoke test on pushes and pull requests.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    UI["Browser or CLI"] --> API["Spring Boot · loopback HTTPS · bearer token"]
+    API -->|Resume PDF| PDF["PDFBox worker → overlapping passages"]
+    PDF --> Extract["Codex · profile and skills"]
+    Extract --> Records["Private versioned records"]
+    Records --> Embed["LangChain4j · local MiniLM embeddings"]
+    Embed --> Index["Lucene vector index"]
+    API -->|Question| Router["Auto route or manual override"]
+    Router -->|General| Answer["Codex answer"]
+    Router -->|Resume| Retrieve["Top K with cosine threshold"]
+    Index --> Retrieve
+    Retrieve -->|Selected excerpts| Answer
+    API -->|Temporary job description| JD["Codex skills + local embeddings"]
+    JD --> Rank["Rank by similarity and skill coverage"]
+    Records --> Rank
+    Index --> Rank
+```
+
+- **Storage and recovery.** Extracted text and profiles are the source of truth. Rebuilding Lucene uses local embeddings and needs no model API calls.
+- **Question answering.** Resume questions use the best qualifying passages. A search with no matches skips answer generation. Job matching scans every resume independently of this cutoff.
+- **Privacy.** The app runs on one machine for one owner. Codex receives document text for extraction, questions and retrieved evidence. Review [data handling](LOCAL_OPERATIONS.md) before uploading personal information.
+
+<details>
+<summary>See a cited answer and its supporting evidence</summary>
+
+![Synthetic answer showing the supporting PDF passage and cosine score](docs/answer.png)
+
+</details>
 
 ## Start
 
