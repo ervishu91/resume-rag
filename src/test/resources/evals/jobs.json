@@ -1,0 +1,104 @@
+[
+  {
+    "text": "Backend engineer. Required: Java, Spring Boot, Apache Kafka, AWS. Excel is optional. No Rust experience needed.",
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "Apache Kafka",
+      "AWS"
+    ],
+    "grades": {
+      "ava.pdf": 3,
+      "ben.pdf": 0,
+      "cia.pdf": 0,
+      "dax.pdf": 1,
+      "eve.pdf": 0,
+      "finn.pdf": 2,
+      "gia.pdf": 0,
+      "hugo.pdf": 1,
+      "ivy.pdf": 0,
+      "jay.pdf": 0
+    }
+  },
+  {
+    "text": "Data engineer. Required: SQL, Python, Apache Spark, Airflow. Excel is optional. No Rust experience needed.",
+    "skills": [
+      "SQL",
+      "Python",
+      "Apache Spark",
+      "Airflow"
+    ],
+    "grades": {
+      "ava.pdf": 0,
+      "ben.pdf": 3,
+      "cia.pdf": 0,
+      "dax.pdf": 0,
+      "eve.pdf": 0,
+      "finn.pdf": 0,
+      "gia.pdf": 2,
+      "hugo.pdf": 1,
+      "ivy.pdf": 1,
+      "jay.pdf": 0
+    }
+  },
+  {
+    "text": "Frontend developer. Required: React, TypeScript, CSS. Excel is optional. No Rust experience needed.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "CSS"
+    ],
+    "grades": {
+      "ava.pdf": 0,
+      "ben.pdf": 0,
+      "cia.pdf": 3,
+      "dax.pdf": 0,
+      "eve.pdf": 0,
+      "finn.pdf": 0,
+      "gia.pdf": 0,
+      "hugo.pdf": 2,
+      "ivy.pdf": 0,
+      "jay.pdf": 1
+    }
+  },
+  {
+    "text": "Cloud infrastructure engineer. Required: Kubernetes, Terraform, AWS. Excel is optional. No Rust experience needed.",
+    "skills": [
+      "Kubernetes",
+      "Terraform",
+      "AWS"
+    ],
+    "grades": {
+      "ava.pdf": 1,
+      "ben.pdf": 0,
+      "cia.pdf": 0,
+      "dax.pdf": 3,
+      "eve.pdf": 0,
+      "finn.pdf": 1,
+      "gia.pdf": 0,
+      "hugo.pdf": 0,
+      "ivy.pdf": 2,
+      "jay.pdf": 0
+    }
+  },
+  {
+    "text": "Product designer. Required: Figma, Prototyping, User Research. Excel is optional. No Rust experience needed.",
+    "skills": [
+      "Figma",
+      "Prototyping",
+      "User Research"
+    ],
+    "grades": {
+      "ava.pdf": 0,
+      "ben.pdf": 0,
+      "cia.pdf": 0,
+      "dax.pdf": 0,
+      "eve.pdf": 3,
+      "finn.pdf": 0,
+      "gia.pdf": 0,
+      "hugo.pdf": 0,
+      "ivy.pdf": 0,
+      "jay.pdf": 2
+    }
+  }
+]

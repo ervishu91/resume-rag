@@ -1,0 +1,30 @@
+# Generated artifacts and logs
+target/
+build/
+*.log
+
+# Private library, records and uploaded documents
+data/
+*.records/
+*.pdf
+*.doc
+*.docx
+*.dmg
+
+# Secrets and local TLS
+.env
+.env.*
+!.env.example
+*.token
+*.password
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# Local tooling
+.idea/
+.vscode/
+*.iml
+.DS_Store

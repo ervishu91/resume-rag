@@ -1,0 +1,13 @@
+{
+  "metrics" : {
+    "pdfCompleteness" : 1.0,
+    "ndcgAt5" : 0.7813638987579297,
+    "recallAtK" : 1.0
+  },
+  "mode" : "offline",
+  "dataset" : "21e645c69ac08166a5d6b48d96458aa3d2842b3c4ba54ded7c67df9d7e0221cf",
+  "timestamp" : "2026-12-25T06:51:12.856568Z",
+  "minCosine" : 0.1,
+  "topK" : 4,
+  "failures" : [ ]
+}

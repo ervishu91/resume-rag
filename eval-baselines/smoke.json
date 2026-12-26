@@ -1,0 +1,30 @@
+{
+  "mode" : "smoke",
+  "metrics" : {
+    "pdfCompleteness" : 1.0,
+    "skillPrecision" : 0.8809523809523809,
+    "skillRecall" : 0.9736842105263158,
+    "skillF1" : 0.925,
+    "contactAccuracy" : 1.0,
+    "ndcgAt5" : 0.7813638987579297,
+    "jdPrecision" : 0.9411764705882353,
+    "jdRecall" : 0.9411764705882353,
+    "jdF1" : 0.9411764705882353,
+    "matchingPrecision" : 0.967741935483871,
+    "matchingRecall" : 0.967741935483871,
+    "matchingF1" : 0.967741935483871,
+    "recallAtK" : 1.0,
+    "routeAccuracy" : 1.0,
+    "factCoverage" : 1.0,
+    "faithfulness" : 1.0,
+    "hallucinationRate" : 0.0,
+    "relevance" : 1.0,
+    "p50Ms" : 10374.589709,
+    "p95Ms" : 11117.619167
+  },
+  "failures" : [ ],
+  "topK" : 4,
+  "minCosine" : 0.1,
+  "timestamp" : "2026-12-25T06:57:52.756616Z",
+  "dataset" : "21e645c69ac08166a5d6b48d96458aa3d2842b3c4ba54ded7c67df9d7e0221cf"
+}

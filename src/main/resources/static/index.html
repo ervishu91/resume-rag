@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume desk</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f5ee;color:#203830;font:16px/1.55 system-ui;margin:0}
+main{max-width:980px;margin:auto;padding:6vw 24px}
+header,form div,li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid #bdc8bd;padding-bottom:18px}
+b,small,summary{font-size:13px;color:#436856}
+h1{font:normal clamp(36px,5vw,60px) Georgia;margin:34px 0 20px}
+section{display:grid;grid-template-columns:2fr 1fr;gap:22px}
+form,aside,article{background:white;padding:22px;border:1px solid #dce1d8;border-radius:16px}
+textarea{font:inherit;width:100%;resize:vertical;border:none;min-height:125px}
+button,select,label{font:inherit;font-size:14px;background:#e6efe7;color:inherit;border:0;border-radius:9px;padding:10px 16px;cursor:pointer}
+button{background:#165442;color:white}
+button:disabled{opacity:.5}
+label{display:block;text-align:center;margin:14px 0}
+ul{padding:0}li{font-size:14px;margin-bottom:8px}li button{padding:2px 8px;background:#eee;color:#733}
+article{margin-top:18px}p{white-space:pre-wrap}summary{cursor:pointer}aside,article,li{overflow-wrap:anywhere;min-width:0}
+@media(max-width:680px){section{grid-template-columns:1fr}aside{grid-row:1}}
+</style>
+<main>
+<header><strong>Resume desk</strong><small>Local index · Codex</small></header>
+<h1>Ask about your experience</h1>
+<article id="access">
+<strong>Owner access</strong>
+<p>Enter the token from your private data/owner.token file. It stays in memory until you refresh.</p>
+<input id="token" type="password" autocomplete="off" aria-label="Owner token">
+<button id="unlock">Unlock</button>
+</article>
+<div id="desk" hidden>
+<section>
+<form><textarea required maxlength="1000" aria-label="Question" placeholder="Which projects show my leadership skills?"></textarea>
+<div><select aria-label="Answer source"><option value="auto">Auto route</option><option value="resume">Resume only</option><option value="general">General only</option></select>
+<button>Ask Codex →</button></div></form>
+<aside><strong>Resume library</strong><ul></ul>
+<label>＋ Add resume PDFs<input hidden type="file" accept=".pdf" multiple></label>
+<small>Text PDFs · 5 MB each · 12 pages. Codex receives resume text to extract skills and contact details.</small></aside>
+</section>
+<small>Each question starts fresh. Codex receives your question and any retrieved excerpts.</small>
+<article>
+<strong>Match resumes to a job</strong>
+<label>Upload job description · PDF or TXT<input id="jd" hidden type="file" accept=".pdf,.txt"></label>
+<small>Codex receives the job description to extract requirements. The app discards it after matching. Ranking gives equal weight to normalized text similarity and required skill coverage. Without requirements, only text similarity is used.</small>
+<div id="ranking"></div>
+</article>
+<div id="answers"></div>
+<button id="lock">Lock library</button>
+</div><div role="status"></div>
+</main>
+<script src="/app.js"></script>
+</html>

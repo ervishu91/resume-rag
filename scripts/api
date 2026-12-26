@@ -1,0 +1,12 @@
+#!/bin/sh
+# Keep the owner token out of shell history and the curl process arguments.
+set -eu
+home=${RESUME_DATA_DIR:-"$(cd "$(dirname "$0")/.." && pwd)/data"}
+case "${1:-}" in
+  files|resumes|jobs/match|ask) endpoint=$1; shift ;;
+  *) echo 'Usage: scripts/api {files|resumes|jobs/match|ask} [curl options]' >&2; exit 2 ;;
+esac
+test -r "$home/owner.token"
+{ printf 'Authorization: Bearer '; cat "$home/owner.token"; } |
+  curl -q --silent --show-error --fail-with-body --noproxy '*' --cacert "$home/localhost.pem" \
+    --header @- "https://127.0.0.1:${SERVER_PORT:-8081}/api/$endpoint" "$@"

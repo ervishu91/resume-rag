@@ -1,0 +1,91 @@
+{
+  "ava.pdf": [
+    "Apache Kafka",
+    "AWS",
+    "Java",
+    "Spring Boot"
+  ],
+  "ben.pdf": [
+    "Apache Airflow",
+    "Apache Spark",
+    "Data warehousing",
+    "Python",
+    "SQL"
+  ],
+  "cia.pdf": [
+    "CSS",
+    "JavaScript",
+    "React",
+    "TypeScript"
+  ],
+  "dax.pdf": [
+    "AWS",
+    "Docker",
+    "Kubernetes",
+    "Terraform"
+  ],
+  "eve.pdf": [
+    "Figma",
+    "Mobile App Design",
+    "Prototyping",
+    "User Research"
+  ],
+  "finn.pdf": [
+    "Apache Flink",
+    "Docker",
+    "Java",
+    "Temporal"
+  ],
+  "gia.pdf": [
+    "Dashboard development",
+    "Excel",
+    "Python",
+    "SQL",
+    "Tableau"
+  ],
+  "hugo.pdf": [
+    "Java",
+    "React",
+    "SQL",
+    "TypeScript"
+  ],
+  "ivy.pdf": [
+    "Kubernetes",
+    "Linux",
+    "Python",
+    "Terraform"
+  ],
+  "jay.pdf": [
+    "CSS",
+    "Figma",
+    "Icon design",
+    "Illustration"
+  ],
+  "Backend engineer. Required: Java, Spring Boot, Apache Kafka, AWS. Excel is optional. No Rust experience needed.": [
+    "Apache Kafka",
+    "AWS",
+    "Java",
+    "Spring Boot"
+  ],
+  "Data engineer. Required: SQL, Python, Apache Spark, Airflow. Excel is optional. No Rust experience needed.": [
+    "Apache Airflow",
+    "Apache Spark",
+    "Python",
+    "SQL"
+  ],
+  "Frontend developer. Required: React, TypeScript, CSS. Excel is optional. No Rust experience needed.": [
+    "CSS",
+    "React",
+    "TypeScript"
+  ],
+  "Cloud infrastructure engineer. Required: Kubernetes, Terraform, AWS. Excel is optional. No Rust experience needed.": [
+    "AWS",
+    "Kubernetes",
+    "Terraform"
+  ],
+  "Product designer. Required: Figma, Prototyping, User Research. Excel is optional. No Rust experience needed.": [
+    "Figma",
+    "Prototyping",
+    "User Research"
+  ]
+}
